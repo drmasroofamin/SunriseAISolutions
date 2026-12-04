@@ -9,6 +9,7 @@ export const site = {
   booking: "https://calendly.com/sunrisesolution93/30min",
   github: "https://github.com/drmasroofamin/SunriseAISolutions",
   linkedin: "",
+  youtube: "https://www.youtube.com/@SunriseAISolutions",
   whatsapp: "",
 };
 
