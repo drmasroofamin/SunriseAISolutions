@@ -73,13 +73,15 @@ const icons = {
   Sparkles,
 };
 
-function RollLink({ children, href, className = "", onClick }) {
+function RollLink({ children, href, className = "", onClick, target, rel, "aria-label": ariaLabel }) {
   return (
     <a
       href={href}
       className={`roll-link ${className}`}
       onClick={onClick}
-      aria-label={children}
+      aria-label={ariaLabel ?? children}
+      target={target}
+      rel={rel}
     >
       <span className="roll-link-window" aria-hidden="true">
         <span>{children}</span>
@@ -777,6 +779,16 @@ function App() {
             <div>
               <span className="studio-kicker">ELSEWHERE</span>
               <RollLink href={site.github}>GitHub</RollLink>
+              {site.youtube && (
+                <RollLink
+                  href={site.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="SunriseAI on YouTube"
+                >
+                  YouTube
+                </RollLink>
+              )}
               {site.linkedin && (
                 <RollLink href={site.linkedin}>LinkedIn</RollLink>
               )}
