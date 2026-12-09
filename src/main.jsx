@@ -379,6 +379,35 @@ function App() {
           </div>
         </section>
 
+        <section id="walkthrough" className="studio-walkthrough studio-container">
+          <div className="studio-section-top">
+            <span className="studio-kicker">SEE IT IN ACTION</span>
+            <a
+              href="https://youtu.be/J6KykHus1Yw"
+              className="studio-inline-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Watch on YouTube <ArrowUpRight size={15} />
+            </a>
+          </div>
+          <h2 className="studio-section-title" data-motion-reveal>
+            Take a quick tour
+            <br />
+            <span>of SunriseAI.</span>
+          </h2>
+          <div className="studio-video-frame" data-motion-reveal>
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/J6KykHus1Yw"
+              title="SunriseAI website walkthrough video"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        </section>
+
         <section id="about" className="studio-manifesto studio-container">
           <SectionLabel number="01">A SIMPLE BELIEF</SectionLabel>
           <div className="studio-manifesto-grid">
