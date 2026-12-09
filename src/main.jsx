@@ -73,13 +73,15 @@ const icons = {
   Sparkles,
 };
 
-function RollLink({ children, href, className = "", onClick }) {
+function RollLink({ children, href, className = "", onClick, target, rel, "aria-label": ariaLabel }) {
   return (
     <a
       href={href}
       className={`roll-link ${className}`}
       onClick={onClick}
-      aria-label={children}
+      aria-label={ariaLabel ?? children}
+      target={target}
+      rel={rel}
     >
       <span className="roll-link-window" aria-hidden="true">
         <span>{children}</span>
@@ -374,6 +376,35 @@ function App() {
             </span>
             <span>Built for your next chapter.</span>
             <span>01 — 08</span>
+          </div>
+        </section>
+
+        <section id="walkthrough" className="studio-walkthrough studio-container">
+          <div className="studio-section-top">
+            <span className="studio-kicker">SEE IT IN ACTION</span>
+            <a
+              href="https://youtu.be/J6KykHus1Yw"
+              className="studio-inline-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Watch on YouTube <ArrowUpRight size={15} />
+            </a>
+          </div>
+          <h2 className="studio-section-title" data-motion-reveal>
+            Take a quick tour
+            <br />
+            <span>of SunriseAI.</span>
+          </h2>
+          <div className="studio-video-frame" data-motion-reveal>
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/J6KykHus1Yw"
+              title="SunriseAI website walkthrough video"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
           </div>
         </section>
 
@@ -777,6 +808,16 @@ function App() {
             <div>
               <span className="studio-kicker">ELSEWHERE</span>
               <RollLink href={site.github}>GitHub</RollLink>
+              {site.youtube && (
+                <RollLink
+                  href={site.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="SunriseAI on YouTube"
+                >
+                  YouTube
+                </RollLink>
+              )}
               {site.linkedin && (
                 <RollLink href={site.linkedin}>LinkedIn</RollLink>
               )}
